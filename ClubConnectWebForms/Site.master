@@ -1,0 +1,94 @@
+﻿<%@ Master Language="C#" %>
+<% var p = ((ClubConnect.BasePage)Page).PageKey; %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>~~TITLE~~ - ClubConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/site.css?v=2">
+</head>
+
+<body>
+    <header class="nav">
+        <a class="logo" href="/">
+            <i>▣</i>Club<b>Connect</b>
+        </a>
+
+        <nav>
+            <% foreach (var (t, u, pg) in new[]
+            {
+                ("Home", "/", "/Index"),
+                ("About", "/About", "/About"),
+                ("Clubs", "/Clubs", "/Clubs"),
+                ("Events", "/Events", "/Events"),
+                ("Contact", "/Contact", "/Contact")
+            }) { %><a href="<%: u %>" class="<%: p == pg ? "on" : "" %>">
+                    <%: t %>
+                </a><% } %>
+        </nav>
+
+        <div>
+            <a class="btn o" href="/Login">Login</a>
+            <a class="btn" href="/Register">Register</a>
+        </div>
+    </header>
+
+    <asp:ContentPlaceHolder ID="Body" runat="server" />
+
+    <footer>
+        <div class="wrap ft">
+            <div>
+                <a class="logo" href="/">
+                    <i>▣</i>Club<b>Connect</b>
+                </a>
+
+                <p>
+                    Empowering students to find their community, build
+                    professional networks, and thrive in extracurricular
+                    campus environments.
+                </p>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <a href="/">Home</a>
+                <a href="/About">About Us</a>
+                <a href="/Clubs">Clubs Directory</a>
+                <a href="/Events">Events &amp; Calendar</a>
+                <a href="/Contact">Contact Us</a>
+            </div>
+
+            <div>
+                <h4>Categories</h4>
+                <a>Technical &amp; Coding</a>
+                <a>Sports &amp; Athletics</a>
+                <a>Arts &amp; Culture</a>
+                <a>Social Service</a>
+                <a>Media &amp; Press</a>
+            </div>
+
+            <div>
+                <h4>Resources</h4>
+                <a>FAQ</a>
+                <a>Club Registration Guide</a>
+                <a>User Manual</a>
+                <a>Privacy Policy</a>
+                <a href="/Admin/Login">Admin Portal</a>
+            </div>
+        </div>
+
+        <div class="wrap copy">
+            © 2026 Club Connect. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/js/site.js"></script>
+</body>
+</html>

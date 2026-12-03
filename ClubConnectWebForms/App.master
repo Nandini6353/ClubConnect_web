@@ -1,0 +1,84 @@
+﻿<%@ Master Language="C#" %>
+<% var admin = ((ClubConnect.BasePage)Page).ViewData["Area"]?.ToString() == "admin";
+
+    var p = ((ClubConnect.BasePage)Page).PageKey;
+
+    var items = admin
+        ? new[]
+        {
+            ("Admin Dashboard", "/Admin/Index", "/Admin/Index"),
+            ("Manage Students", "/Admin/Students", "/Admin/Students"),
+            ("Manage Clubs", "/Admin/Clubs", "/Admin/Clubs"),
+            ("Membership Requests", "/Admin/Requests", "/Admin/Requests"),
+            ("Manage Events", "/Admin/Events", "/Admin/Events"),
+            ("Announcements", "/Admin/Announcements", "/Admin/Announcements"),
+            ("Notifications", "/Admin/Notifications", "/Admin/Notifications"),
+            ("Reports & Analytics", "/Admin/Reports", "/Admin/Reports"),
+            ("Database Tables", "/Admin/Database", "/Admin/Database"),
+            ("Admin Profile", "/Admin/Profile", "/Admin/Profile"),
+            ("Settings", "/Admin/Settings", "/Admin/Settings")
+        }
+        : new[]
+        {
+            ("Dashboard", "/Dashboard", "/Dashboard"),
+            ("My Clubs", "/MyClubs", "/MyClubs"),
+            ("Explore Clubs", "/Clubs", "/Clubs"),
+            ("Request New Club", "/RequestClub", "/RequestClub"),
+            ("Events", "/Events", "/Events"),
+            ("Notifications", "/Notifications", "/Notifications"),
+            ("Profile", "/Profile", "/Profile"),
+            ("Settings", "/Settings", "/Settings")
+        }; %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>~~TITLE~~ - ClubConnect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/site.css?v=2">
+</head>
+
+<body class="app">
+    <aside>
+        <a class="logo" href="<%: admin ? "/Admin/Index" : "/Dashboard" %>">
+            <i>▣</i>Club<b>Connect</b>
+        </a>
+
+        <% foreach (var (t, u, pg) in items) { %><a href="<%: u %>" class="side <%: p == pg ? "on" : "" %>">
+                <%: t %>
+            </a><% } %>
+
+        <a class="side out" href="/Logout">
+            Logout
+        </a>
+    </aside>
+
+    <main>
+        <div class="top">
+            <form action="/Search" method="get">
+                <input name="q"
+                       value="<%: Request.Q("q") %>"
+                       placeholder="Search clubs, events...">
+            </form>
+
+            <span class="who">
+                <%: admin
+                    ? Db.Admin.Name + " · Super Administrator"
+                    : "Radhika · Computer Science · 3rd Year" %>
+            </span>
+        </div>
+
+        <div class="pad">
+            <asp:ContentPlaceHolder ID="Body" runat="server" />
+        </div>
+    </main>
+
+    <script src="/js/site.js"></script>
+</body>
+</html>
